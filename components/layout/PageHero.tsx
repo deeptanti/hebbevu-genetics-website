@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { Photo } from "@/content/media";
+import { cropClass, type Photo } from "@/content/media";
 import type { StatItem } from "@/content/types";
 import { CountUp } from "../motion/CountUp";
 import { BrandIcon, type BrandIconName } from "../ui/BrandIcon";
@@ -46,7 +46,6 @@ export interface PageHeroProps {
   /** Key figures in a frosted glass bar along the bottom of the hero. */
   stats?: StatItem[];
   size?: "tall" | "compact";
-  /** Which part of the photo to keep in frame. */
   /** Which part of the photo to keep in frame. Defaults to "upper" for portrait/square photos. */
   focus?: "center" | "top" | "bottom" | "upper";
 }
@@ -72,7 +71,6 @@ export function PageHero({
   size = "compact",
   focus,
 }: PageHeroProps) {
-  const frame = focus ?? (photo.height >= photo.width * 0.9 ? "upper" : "center");
   const display = size === "tall" && typeof title === "string" && title.length <= DISPLAY_MAX_CHARS;
   const ledes = lede === undefined ? [] : Array.isArray(lede) ? lede : [lede];
   return (
@@ -90,7 +88,7 @@ export function PageHero({
           fill
           priority
           sizes="100vw"
-          className={cn("animate-settle -z-20 object-cover", focusClass[frame])}
+          className={cn("animate-settle -z-20 object-cover", focus ? focusClass[focus] : cropClass(photo))}
         />
       )}
       <div

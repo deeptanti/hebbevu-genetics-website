@@ -10,6 +10,30 @@ export interface Photo {
   height: number;
   /** Where the subject sits, so narrow crops (phone heroes) keep it in frame. */
   focus?: "left" | "right";
+  /**
+   * Which part to keep when a frame crops the photo (see cropClass). Defaults: "upper" for
+   * tall/square photos (heads stay in), left/right from `focus`, else centre.
+   */
+  crop?: PhotoCrop;
+}
+
+export type PhotoCrop = "top" | "upper" | "center" | "lower" | "bottom" | "left" | "right";
+
+const cropClasses: Record<PhotoCrop, string> = {
+  top: "object-top",
+  upper: "object-upper",
+  center: "object-center",
+  lower: "object-lower",
+  bottom: "object-bottom",
+  left: "object-focus-left",
+  right: "object-focus-right",
+};
+
+/** The object-position class that keeps a photo's subject in frame under object-cover. */
+export function cropClass(photo: Photo): string {
+  if (photo.crop) return cropClasses[photo.crop];
+  if (photo.focus) return cropClasses[photo.focus];
+  return photo.height >= photo.width * 0.9 ? cropClasses.upper : cropClasses.center;
 }
 
 export const photos = {
@@ -35,7 +59,8 @@ export const photos = {
     "src": "/photos/farm/gir-bull.jpg",
     "alt": "A Gir bull with curled horns standing in the yard",
     "width": 1080,
-    "height": 1350
+    "height": 1350,
+    "crop": "top"
   },
   "farm/calves-at-barn": {
     "src": "/photos/farm/calves-at-barn.jpg",

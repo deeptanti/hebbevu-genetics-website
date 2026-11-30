@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import type { Photo } from "@/content/media";
+import { cropClass, type Photo } from "@/content/media";
 import { cn } from "@/lib/cn";
 import { Container } from "../layout/Container";
 
@@ -24,8 +24,6 @@ const DRIFT: { x: string; y: string }[] = [
   { x: "2%", y: "2%" },
   { x: "-3%", y: "1%" },
 ];
-
-const isTall = (p: Photo) => p.height >= p.width * 0.9;
 
 export function HeroSlideshow({ photos }: { photos: Photo[] }) {
   const reduce = useReducedMotion();
@@ -96,7 +94,7 @@ export function HeroSlideshow({ photos }: { photos: Photo[] }) {
                   loading={k === 0 ? "eager" : "lazy"}
                   fetchPriority={k === 0 ? "high" : "auto"}
                   sizes="100vw"
-                  className={cn("object-cover", isTall(p) ? "object-upper" : p.focus === "right" ? "object-focus-right" : p.focus === "left" ? "object-focus-left" : "object-center")}
+                  className={cn("object-cover", cropClass(p))}
                 />
               </motion.div>
             </motion.div>

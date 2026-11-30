@@ -332,6 +332,11 @@
   object-position: 50% 32%;
 }
 
+/* Subjects in the lower half (calves lying down, cattle legs): keep the ground in frame. */
+@utility object-lower {
+  object-position: 50% 70%;
+}
+
 /* Off-centre subjects in wide photos: keeps them in frame on narrow (phone) crops. */
 @utility object-focus-left {
   object-position: 28% 50%;

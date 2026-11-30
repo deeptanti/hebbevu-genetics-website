@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { photos, type Photo } from "@/content/media";
+import { cropClass, photos, type Photo } from "@/content/media";
+import { cn } from "@/lib/cn";
 import { Button, ButtonGroup } from "./Button";
 import { Container } from "../layout/Container";
 import { DnaHelix } from "../visuals/DnaHelix";
@@ -54,7 +55,7 @@ export function CTABand({ heading, body, kicker, primary, secondary, footnote, p
             {footnote && <div className="type-small text-mist">{footnote}</div>}
           </div>
           <div className="relative hidden min-h-10 lg:col-span-2 lg:block">
-            <Image src={photo.src} alt="" fill sizes="480px" className="object-cover" />
+            <Image src={photo.src} alt="" fill sizes="480px" className={cn("object-cover", cropClass(photo))} />
           </div>
         </div>
       </Container>

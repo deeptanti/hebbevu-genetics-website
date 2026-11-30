@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Photo as PhotoData } from "@/content/media";
+import { cropClass, type Photo as PhotoData } from "@/content/media";
 import { cn } from "@/lib/cn";
 
 /**
@@ -38,6 +38,7 @@ export function Photo({ photo, aspect = "photo", sizes = "(min-width: 1024px) 50
         priority={priority}
         className={cn(
           "h-full w-full object-cover",
+          cropClass(photo),
           zoom && "transition-move group-hover:scale-105",
         )}
       />

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "@phosphor-icons/react";
-import type { Photo } from "@/content/media";
+import { cropClass, type Photo } from "@/content/media";
+import { cn } from "@/lib/cn";
 
 /**
  * PhotoStrip - a horizontal, snap-scrolling run of farm photographs.
@@ -42,7 +43,7 @@ export function PhotoStrip({ photos, label }: { photos: Photo[]; label: string }
                 alt={p.alt}
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 40vw, 80vw"
-                className="transition-move object-cover group-hover:scale-105"
+                className={cn("transition-move object-cover group-hover:scale-105", cropClass(p))}
               />
             </div>
           </li>
