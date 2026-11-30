@@ -4,13 +4,15 @@ export const site = {
   name: "Hebbevu Genetics",
   url: "https://www.hebbevugenetics.com",
   tagline: "South India’s first private cattle IVF lab",
-  /** Footer disclaimer, client-supplied 2026-11-26. "terms and conditions" links to /legal/terms. */
-  disclaimer: {
-    before:
-      "Disclaimer: All information, content, services, and representations provided on this website are for informational purposes only, do not constitute any guarantee, warranty, or professional advice, and are subject to applicable laws, regulatory approvals, and the",
-    link: "terms and conditions",
-    after: "of Hebbevu Genetics Farms Private Limited.",
-  },
+  /**
+   * Footer disclaimer, client-supplied (2026-11-26 and 2026-11-28), one string per paragraph.
+   * Inline [label](href) links. "the terms and conditions below" became a link to the terms,
+   * since nothing sits below the footer.
+   */
+  disclaimer: [
+    "Disclaimer: Please read our [terms and conditions](/legal/terms) carefully. By accessing this site and any pages thereof, you agree to be bound by the terms and conditions. If you do not agree to the terms and conditions, do not access this site, or any pages thereof.",
+    "All information, content, services, and representations provided on this website are for informational purposes only, do not constitute any guarantee, warranty, or professional advice, and are subject to applicable laws, regulatory approvals, and the terms and conditions of Hebbevu Genetics Farms Private Limited.",
+  ],
   vision: {
     hindi: "Har ghar mein acchi gai",
     english: "A good cow in every home.",

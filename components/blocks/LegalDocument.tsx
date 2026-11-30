@@ -11,17 +11,17 @@ const linkClass = "text-brown underline underline-offset-4 hover:text-brown-dark
 const LINK = /(\[[^\]]+\]\([^)]+\))/;
 
 /** Plain text with inline [label](href) links. */
-export function RichText({ text }: { text: string }) {
+export function RichText({ text, linkClassName = linkClass }: { text: string; linkClassName?: string }) {
   return text.split(LINK).map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (!m) return part;
     const [, label, href] = m;
     return href.startsWith("/") ? (
-      <Link key={i} href={href} className={linkClass}>
+      <Link key={i} href={href} className={linkClassName}>
         {label}
       </Link>
     ) : (
-      <a key={i} href={href} className={linkClass}>
+      <a key={i} href={href} className={linkClassName}>
         {label}
       </a>
     );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FacebookLogo, InstagramLogo, LinkedinLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
+import { RichText } from "@/components/blocks/LegalDocument";
 import { cookieConsentCopy } from "@/content/consent";
 import { contact, footerNav, site, socials } from "@/content/site";
 import { COOKIE_SETTINGS_HASH } from "@/lib/consent";
@@ -97,13 +98,13 @@ export function SiteFooter() {
             <span>{site.tagline}.</span>
           </p>
         </div>
-        <p className="type-small mt-5 max-w-prose text-mist">
-          {site.disclaimer.before}{" "}
-          <Link href="/legal/terms" className="transition-ui underline underline-offset-4 hover:text-white">
-            {site.disclaimer.link}
-          </Link>{" "}
-          {site.disclaimer.after}
-        </p>
+        <div className="mt-5 flex max-w-prose flex-col gap-2">
+          {site.disclaimer.map((para) => (
+            <p key={para} className="type-small text-mist">
+              <RichText text={para} linkClassName="transition-ui underline underline-offset-4 hover:text-white" />
+            </p>
+          ))}
+        </div>
       </Container>
     </footer>
   );
