@@ -26,7 +26,7 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Cattle IVF & Embryo Transfer in India | Hebbevu Genetics",
+    default: "Hebbevu Genetics | Cattle IVF & Embryo Transfer in India",
     template: "%s | Hebbevu Genetics",
   },
   description:

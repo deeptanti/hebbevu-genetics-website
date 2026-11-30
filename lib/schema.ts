@@ -66,9 +66,11 @@ export function websiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
+    // Google's site name (shown above the result instead of the domain) comes from this.
+    // No alternateName: listing the bare domain told Google the domain was a valid name,
+    // and "Hebbevu" alone is the parent company (hebbevu.com). url matches the canonical.
     name: site.name,
-    alternateName: ["Hebbevu", "hebbevugenetics.com"],
-    url: `${site.url}/`,
+    url: site.url,
     inLanguage: "en-IN",
     publisher: { "@id": ORG_ID },
   };

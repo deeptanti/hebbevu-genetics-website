@@ -29,7 +29,7 @@ import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = pageMeta({
-  title: "Cattle IVF & Embryo Transfer in India | Hebbevu Genetics",
+  title: "Hebbevu Genetics | Cattle IVF & Embryo Transfer in India",
   description:
     "Hebbevu Genetics offers advanced cattle IVF and embryo transfer services in India, helping farmers improve herd quality with elite indigenous genetics.",
   path: "/",
