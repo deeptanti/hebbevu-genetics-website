@@ -61,11 +61,12 @@ async function telecrmUpsert(enterpriseId: string, apiKey: string, body: object)
 }
 
 /**
- * Never overwrites an existing lead. TeleCRM's Async API is an upsert that leaves fields it is
- * not sent unchanged, so:
- *   1. Send only the phone (the lead identifier) plus the "Website Enquiry" timeline entry.
- *      An existing lead just gains the timeline entry; nothing on it changes.
- *   2. Only if TeleCRM reports the lead as Created, fill in name, city, source and message.
+ * One upsert per enquiry. TeleCRM matches on phone, so:
+ *   - a new number creates a lead with every detail filled in;
+ *   - an existing number has its details refreshed with this enquiry, so it surfaces again
+ *     for a same-day call.
+ * Either way the lead gets a note saying they filled the enquiry form on the website: in the
+ * `message` field always, and as a timeline entry too when TELECRM_ENQUIRY_ACTION is set.
  */
 export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
   // trim(): a stray space or newline pasted into Vercel otherwise causes a 403.
@@ -78,34 +79,33 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
   }
 
   const phone = normalisePhone(lead.phone);
+  const when = new Date(lead.submittedAt).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
   const note = [
-    "Enquiry from the Hebbevu Genetics website (hebbevugenetics.com/book).",
-    `Name given: ${lead.name}`,
+    `Filled the enquiry form on the Hebbevu Genetics website (hebbevugenetics.com/book) on ${when} IST.`,
+    `Name: ${lead.name}`,
+    `Phone: +${phone}`,
     `City: ${lead.city}`,
     `Interested in: ${lead.serviceLabel}`,
+    "Please call them today.",
   ].join("\n");
 
   try {
-    const first = await telecrmUpsert(enterpriseId, apiKey, {
-      fields: { phone },
+    const result = await telecrmUpsert(enterpriseId, apiKey, {
+      fields: {
+        phone,
+        name: lead.name,
+        location: lead.city,
+        lead_source: "Hebbevu Genetics Website",
+        message: note,
+      },
       // `actions` is a required key in the Async API schema, so send an empty list when unused.
       actions: actionCode ? [{ type: actionCode, fields: { note } }] : [],
     });
-    console.info("[enquiry] TeleCRM", first.status, first.modifiedLeadIds);
-    if (!first.status) console.warn("[enquiry] TeleCRM gave no status; name/city not filled in");
-
-    if (first.status === "Created") {
-      await telecrmUpsert(enterpriseId, apiKey, {
-        fields: {
-          phone,
-          name: lead.name,
-          location: lead.city,
-          lead_source: "Hebbevu Genetics Website",
-          message: `Hebbevu Genetics website: ${lead.serviceLabel}`,
-        },
-        actions: [],
-      });
-    }
+    console.info("[enquiry] TeleCRM", result.status ?? "accepted", result.modifiedLeadIds ?? "");
     return "sent";
   } catch (err) {
     console.error("[enquiry] TeleCRM request failed", err);
