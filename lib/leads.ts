@@ -47,7 +47,13 @@ async function telecrmUpsert(enterpriseId: string, apiKey: string, body: object)
   });
   const text = await res.text().catch(() => "");
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${text}`);
-  const json = JSON.parse(text) as AsyncResult | AsyncResult[];
+  // The Async API documents "no immediate response data", so an empty or non-JSON body is a success.
+  let json: AsyncResult | AsyncResult[] | undefined;
+  try {
+    json = text ? (JSON.parse(text) as AsyncResult | AsyncResult[]) : undefined;
+  } catch {
+    json = undefined;
+  }
   const result = Array.isArray(json) ? json[0] : json;
   if (result?.status === "Error") throw new Error(`TeleCRM error: ${result.errorMessage}`);
   return result ?? {};
@@ -81,9 +87,11 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
   try {
     const first = await telecrmUpsert(enterpriseId, apiKey, {
       fields: { phone },
-      ...(actionCode ? { actions: [{ type: actionCode, fields: { note } }] } : {}),
+      // `actions` is a required key in the Async API schema, so send an empty list when unused.
+      actions: actionCode ? [{ type: actionCode, fields: { note } }] : [],
     });
     console.info("[enquiry] TeleCRM", first.status, first.modifiedLeadIds);
+    if (!first.status) console.warn("[enquiry] TeleCRM gave no status; name/city not filled in");
 
     if (first.status === "Created") {
       await telecrmUpsert(enterpriseId, apiKey, {
@@ -94,6 +102,7 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
           lead_source: "Hebbevu Genetics Website",
           message: `Hebbevu Genetics website: ${lead.serviceLabel}`,
         },
+        actions: [],
       });
     }
     return "sent";
