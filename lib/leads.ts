@@ -104,6 +104,9 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
         // Lead Stage "NEW" (TeleCRM's initial stage): a returning customer goes back into the
         // calling queue, whatever stage they were in before.
         status: "NEW",
+        // Every website enquiry goes to the "Hebbevu Genetics" caller in TeleCRM.
+        // Must be the email of a user in the workspace.
+        assignee: "hebbevugenetics@gmail.com",
       },
       // `actions` is a required key in the Async API schema, so send an empty list when unused.
       actions: actionCode ? [{ type: actionCode, fields: { note } }] : [],
