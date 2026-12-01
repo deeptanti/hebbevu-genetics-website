@@ -6,6 +6,8 @@
  *   TELECRM_API_KEY         TeleCRM **Async** API token (a Sync token is rejected with 403)
  *   TELECRM_ENQUIRY_ACTION  Optional. Custom action code for the timeline entry, e.g. "ACTION_1001".
  *                           The action needs a text field with API name "note".
+ *   TELECRM_ASSIGNEE        Optional. Email of the TeleCRM user every website lead is assigned to,
+ *                           e.g. "hebbevugenetics@gmail.com". Must be a user in the workspace.
  *   RESEND_API_KEY          Resend API key for the team alert email
  *   ENQUIRY_EMAIL_TO        Team inbox(es), comma separated
  *   ENQUIRY_EMAIL_FROM      Verified sender, e.g. "Hebbevu Genetics <leads@hebbevugenetics.com>"
@@ -73,6 +75,7 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
   const enterpriseId = process.env.TELECRM_ENTERPRISE_ID?.trim();
   const apiKey = process.env.TELECRM_API_KEY?.trim().replace(/^Bearer\s+/i, "");
   const actionCode = process.env.TELECRM_ENQUIRY_ACTION?.trim();
+  const assignee = process.env.TELECRM_ASSIGNEE?.trim();
   if (!enterpriseId || !apiKey) {
     console.warn("[enquiry] TeleCRM not configured; skipping");
     return "skipped";
@@ -104,9 +107,7 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
         // Lead Stage "NEW" (TeleCRM's initial stage): a returning customer goes back into the
         // calling queue, whatever stage they were in before.
         status: "NEW",
-        // Every website enquiry goes to the "Hebbevu Genetics" caller in TeleCRM.
-        // Must be the email of a user in the workspace.
-        assignee: "hebbevugenetics@gmail.com",
+        ...(assignee ? { assignee } : {}),
       },
       // `actions` is a required key in the Async API schema, so send an empty list when unused.
       actions: actionCode ? [{ type: actionCode, fields: { note } }] : [],
