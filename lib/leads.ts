@@ -63,8 +63,8 @@ async function telecrmUpsert(enterpriseId: string, apiKey: string, body: object)
 /**
  * One upsert per enquiry. TeleCRM matches on phone, so:
  *   - a new number creates a lead with every detail filled in;
- *   - an existing number has its details refreshed with this enquiry, so it surfaces again
- *     for a same-day call.
+ *   - an existing number has its details refreshed with this enquiry and is moved back to the
+ *     NEW stage, so it surfaces again for a same-day call.
  * Either way the lead gets a note saying they filled the enquiry form on the website: in the
  * `message` field always, and as a timeline entry too when TELECRM_ENQUIRY_ACTION is set.
  */
@@ -101,6 +101,9 @@ export async function sendToTeleCRM(lead: Lead): Promise<DeliveryResult> {
         location: lead.city,
         lead_source: "Hebbevu Genetics Website",
         message: note,
+        // Lead Stage "NEW" (TeleCRM's initial stage): a returning customer goes back into the
+        // calling queue, whatever stage they were in before.
+        status: "NEW",
       },
       // `actions` is a required key in the Async API schema, so send an empty list when unused.
       actions: actionCode ? [{ type: actionCode, fields: { note } }] : [],
