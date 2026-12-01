@@ -46,6 +46,7 @@ async function telecrmUpsert(enterpriseId: string, apiKey: string, body: object)
     signal: AbortSignal.timeout(10_000),
   });
   const text = await res.text().catch(() => "");
+  console.info("[enquiry] TeleCRM raw response", res.status, text.slice(0, 500));
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${text}`);
   // The Async API documents "no immediate response data", so an empty or non-JSON body is a success.
   let json: AsyncResult | AsyncResult[] | undefined;
