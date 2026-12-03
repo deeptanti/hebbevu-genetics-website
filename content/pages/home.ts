@@ -3,6 +3,12 @@ import cmsData from "../.cms/pages__home.json";
 
 const cms = cmsReader(cmsData, "pages/home");
 
+/** Home page layout choices made in the admin panel. */
+export const homeLayout = cms("homeLayout", {
+  /** The "As featured in" ribbon: under the hero, above the FAQs, or not shown. */
+  pressStrip: "above-faq" as "below-hero" | "above-faq" | "hidden",
+});
+
 /** Home page copy not covered by shared content files (client doc, Home). */
 export const homeCopy = cms("homeCopy", {
   heroActions: {

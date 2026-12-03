@@ -20,7 +20,7 @@ import { YieldChart } from "@/components/visuals/YieldChart";
 import { breeds, parseYield } from "@/content/breeds";
 import { homeFaqs } from "@/content/faq";
 import { ivfCycle, traceChain, traceExplainer, labIntro } from "@/content/lab";
-import { homeCopy } from "@/content/pages/home";
+import { homeCopy, homeLayout } from "@/content/pages/home";
 import { pathOptions, servicesCta } from "@/content/services";
 import { homeHero, pillars, revolution } from "@/content/site";
 import { impactStats } from "@/content/stats";
@@ -66,7 +66,7 @@ export default function HomePage() {
       <Ticker items={homeCopy.ticker} />
 
       <Section labelledBy="pillars">
-        <PressStrip />
+        {homeLayout.pressStrip === "below-hero" && <PressStrip />}
         <SectionHeader id="pillars" title={homeCopy.pillarsHeading} />
         <FeatureGrid items={pillars} columns={4} />
       </Section>
@@ -165,6 +165,7 @@ export default function HomePage() {
       </Section>
 
       <Section labelledBy="faq">
+        {homeLayout.pressStrip === "above-faq" && <PressStrip />}
         <div className="grid gap-7 lg:grid-cols-3">
           <SectionHeader
             id="faq"
