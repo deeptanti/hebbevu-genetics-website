@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import { layoutDef, type StoredLayout } from "@/content/page-layouts";
 import { setPreviewLayout } from "@/lib/layout-preview";
+import { PreviewHelper } from "./PreviewHelper";
+import { draftStore, loadDrafts, validPass } from "@/lib/draft-content";
 
 /**
  * The admin panel's layout viewer: renders a page with an unsaved section order.
- * /cms-preview/about?layout={"order":[...],"hidden":[...]}. Rendered per request, never indexed,
- * and it only changes order and visibility of the published content.
+ * /cms-preview/about?layout={"order":[...],"hidden":[...]}&draft=<pass>. Rendered per request,
+ * never indexed. Without a valid pass from the panel it shows published content only.
  */
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -74,8 +76,12 @@ export default async function CmsPreview({
   layoutDef(route.r.layout);
   const layout = parseLayout(query.layout);
   if (layout) setPreviewLayout(route.r.layout, layout);
+  if (typeof query.draft === "string" && (await validPass(query.draft))) draftStore().data = await loadDrafts();
   const Page = (await route.r.load()).default as PageComponent;
   return (
+    <>
+      <PreviewHelper path={target} />
       <Page params={Promise.resolve(route.r.params?.(route.m!) ?? {})} searchParams={Promise.resolve({})} />
+    </>
   );
 }
