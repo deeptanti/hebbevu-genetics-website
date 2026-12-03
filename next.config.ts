@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       { source: "/founders-brief", destination: "/about/story", permanent: true },
       // Research page removed: internal programme, not public.
       { source: "/the-lab/research", destination: "/the-lab", permanent: false },
+      // Hindi pages removed: send old /hi links to the English pages.
+      { source: "/hi", destination: "/", permanent: true },
+      { source: "/hi/:path*", destination: "/:path*", permanent: true },
     ];
   },
 };

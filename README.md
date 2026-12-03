@@ -33,7 +33,6 @@ npm run build
 │   ├── /<article-slug> ×7   /faqs   /glossary
 ├── /book                           Primary conversion (phone-first + WhatsApp)
 ├── /contact
-├── /hi  /hi/services  /hi/breeds  /hi/book     (translation pending)
 ├── /legal/privacy  /legal/terms                (content pending)
 └── /careers → careers.hebbevu.com  (redirect)
 Legacy redirects from the content doc: /blogs, /blog/:slug, /about-us, /our-services, /our-breeds, /contact-us, /founders-brief
@@ -79,4 +78,4 @@ Legacy redirects from the content doc: /blogs, /blog/:slug, /about-us, /our-serv
 
 ## Waiting on the client
 
-Lab figures + sample sizes · photography still missing: the lab/facility, OPU and transfer in progress, and portraits for Anupama, Susha, Dr. Raju, Dr. Yoganarendra, Dr. Atish, Dr. Aryan and Venna Varsha · horizontal & reversed logo, vectors · Hindi copy · privacy/terms · lead destination for the enquiry form · GTM / Meta Pixel IDs (`NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_META_PIXEL_ID`) · confirmation that +91 80505 39391 is on WhatsApp.
+Lab figures + sample sizes · photography still missing: the lab/facility, OPU and transfer in progress, and portraits for Anupama, Susha, Dr. Raju, Dr. Yoganarendra, Dr. Atish, Dr. Aryan and Venna Varsha · horizontal & reversed logo, vectors · privacy/terms · lead destination for the enquiry form · GTM / Meta Pixel IDs (`NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_META_PIXEL_ID`) · confirmation that +91 80505 39391 is on WhatsApp.
