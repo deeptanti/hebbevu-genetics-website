@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local browser checks
 .playwright-mcp/
+
+# Admin panel content, written by scripts/cms/sync.mjs at build time
+/content/.cms/

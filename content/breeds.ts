@@ -1,4 +1,8 @@
 import type { Breed } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/breeds.json";
+
+const cms = cmsReader(cmsData, "breeds");
 
 /**
  * The breeds (client doc "Our Breeds" + brief §8; Jersey and Murrah added at the client's request, researched).
@@ -6,9 +10,9 @@ import type { Breed } from "./types";
  * shows a yield must also show `yieldDisclaimer`.
  */
 export const yieldDisclaimer =
-  "Milk yields are typical ranges under good management, not guarantees. Feed, climate, health and handling all move the number.";
+  cms("yieldDisclaimer", "Milk yields are typical ranges under good management, not guarantees. Feed, climate, health and handling all move the number.");
 
-export const breeds: Breed[] = [
+export const breeds: Breed[] = cms("breeds", [
   {
     slug: "gir",
     name: "Gir",
@@ -131,7 +135,7 @@ export const breeds: Breed[] = [
     traits: ["Rich milk", "Small, compact frame", "More heat-tolerant than Holstein"],
     strength: "The exotic breed most used in Indian crossbreeding",
   },
-];
+]);
 
 export const getBreed = (slug: string) => breeds.find((b) => b.slug === slug);
 
@@ -142,17 +146,17 @@ export function parseYield(s: string): [number, number] {
 }
 
 /** "Native Breeds of Pride" (client doc, Breeds page). */
-export const breedsIntro = {
+export const breedsIntro = cms("breedsIntro", {
   heading: "Our Breeds – Indigenous Excellence in Cattle Genetics",
   kicker: "Native Breeds of Pride",
   paragraphs: [
     "At Hebbevu Genetics, we focus on preserving and enhancing India’s finest indigenous cattle breeds along with select global high-performance breeds.",
     "Our breeding programs are designed to improve milk productivity, adaptability, and long-term herd strength using advanced IVF and genetic selection.",
   ],
-};
+});
 
 /** "Building Better Herds Through Genetics" (client doc). */
-export const breedSelection = {
+export const breedSelection = cms("breedSelection", {
   heading: "Building Better Herds Through Genetics",
   paragraphs: [
     "Choosing the right breed is the foundation of a successful dairy operation.",
@@ -168,4 +172,4 @@ export const breedSelection = {
     "Does your market pay a premium for A2 milk?",
     "How close is your nearest competent vet?",
   ],
-};
+});

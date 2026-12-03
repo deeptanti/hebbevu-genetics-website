@@ -1,13 +1,17 @@
 import type { TeamMember } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/team.json";
+
+const cms = cmsReader(cmsData, "team");
 
 /** Named bios - the rarest thing in the category (brief §10). Copy from the client doc. */
 /** Founders (named by the client). Roles only - no bios have been supplied yet. */
-export const founders = [
+export const founders = cms("founders", [
   { slug: "amith-kishan", name: "Mr. Amith Kishan", role: "Founder" },
   { slug: "ashrith-kishan", name: "Mr. Ashrith Kishan", role: "Co-founder" },
-];
+]);
 
-export const team: TeamMember[] = [
+export const team: TeamMember[] = cms("team", [
   {
     slug: "dr-amol",
     name: "Dr. Amol Sahare",
@@ -75,12 +79,12 @@ export const team: TeamMember[] = [
     responsibility:
       "Maintains comprehensive records including milk yield, treatments, breeding cycles, and pregnancy tracking.",
   },
-];
+]);
 
 export const teamIntro =
-  "At Hebbevu Genetics, our team combines scientific expertise, veterinary excellence, and on-ground dairy management to deliver consistent results in cattle IVF and breeding.";
+  cms("teamIntro", "At Hebbevu Genetics, our team combines scientific expertise, veterinary excellence, and on-ground dairy management to deliver consistent results in cattle IVF and breeding.");
 
-export const teamCommitment = {
+export const teamCommitment = cms("teamCommitment", {
   heading: "Driven by Passion, Powered by Precision",
   paragraphs: [
     "Together, our team stands at the core of everything we do.",
@@ -88,4 +92,4 @@ export const teamCommitment = {
     "From lab operations to on-field execution, their discipline and attention to detail ensure consistent success in cattle IVF and breeding programs.",
     "We are deeply grateful for their dedication. It is their passion and perseverance that drives our mission forward and makes our vision achievable.",
   ],
-};
+});

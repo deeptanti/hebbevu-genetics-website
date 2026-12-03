@@ -6,8 +6,12 @@
  * listed in MISSING_ARTICLE_LINKS and NOT rendered.
  */
 import type { Article } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/articles.json";
 
-export const articles: Article[] = [
+const cms = cmsReader(cmsData, "articles");
+
+export const articles: Article[] = cms("articles", [
   {
     "slug": "ivf-revolutionizing-indian-dairy",
     "topic": "is-ivf-for-me",
@@ -1851,7 +1855,7 @@ export const articles: Article[] = [
       ]
     }
   }
-];
+]);
 
 export const MISSING_ARTICLE_LINKS = [
   {

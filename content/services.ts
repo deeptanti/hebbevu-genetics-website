@@ -1,4 +1,8 @@
 import type { Feature, Service } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/services.json";
+
+const cms = cmsReader(cmsData, "services");
 
 /**
  * Services - organised as the two-path model (brief §3).
@@ -6,16 +10,16 @@ import type { Feature, Service } from "./types";
  * Product copy (sex-sorted / normal) is verbatim from the client doc.
  */
 
-export const servicesIntro = {
+export const servicesIntro = cms("servicesIntro", {
   heading: "Cattle IVF & Embryo Services for Faster Genetic Improvement",
   kicker: "Hebbevu Genetics Embryo Services",
   paragraphs: [
     "We provide structured, ethical, and science-driven embryo solutions to help dairy farmers and breeders multiply elite cattle genetics with higher conception success.",
     "Our services are designed to improve herd quality, productivity, and long-term profitability through advanced IVF and embryo transfer techniques.",
   ],
-};
+});
 
-export const ivfYourDonors: Service = {
+export const ivfYourDonors: Service = cms("ivfYourDonors", {
   slug: "ivf-your-donors",
   href: "/services/ivf-your-donors",
   path: "A",
@@ -37,9 +41,9 @@ export const ivfYourDonors: Service = {
     "Pregnancy confirmation",
   ],
   icon: "dna",
-};
+});
 
-export const sexSorted: Service = {
+export const sexSorted: Service = cms("sexSorted", {
   slug: "sex-sorted",
   href: "/services/buy-embryos/sex-sorted",
   path: "B",
@@ -58,9 +62,9 @@ export const sexSorted: Service = {
     { id: "transfer-confirmation", label: "Transfer with confirmation" },
   ],
   icon: "target",
-};
+});
 
-export const conventional: Service = {
+export const conventional: Service = cms("conventional", {
   slug: "conventional",
   href: "/services/buy-embryos/conventional",
   path: "B",
@@ -78,9 +82,9 @@ export const conventional: Service = {
     { id: "transfer-confirmation", label: "Transfer with confirmation" },
   ],
   icon: "trending",
-};
+});
 
-export const buyEmbryos: Service = {
+export const buyEmbryos: Service = cms("buyEmbryos", {
   slug: "buy-embryos",
   href: "/services/buy-embryos",
   path: "B",
@@ -93,9 +97,9 @@ export const buyEmbryos: Service = {
     "Choose sex-sorted embryos if you want female calves and faster herd growth, or normal embryos for cost-effective, steady improvement.",
   ],
   icon: "package",
-};
+});
 
-export const embryoTransfer: Service = {
+export const embryoTransfer: Service = cms("embryoTransfer", {
   slug: "embryo-transfer",
   href: "/services/embryo-transfer",
   path: "support",
@@ -114,39 +118,46 @@ export const embryoTransfer: Service = {
     "Nutritional and health guidance through pregnancy",
   ],
   icon: "baby",
-};
+});
 
-export const services: Service[] = [ivfYourDonors, buyEmbryos, embryoTransfer];
-export const embryoProducts: Service[] = [sexSorted, conventional];
+const serviceLists = cms("serviceLists", {
+  services: ["ivf-your-donors", "buy-embryos", "embryo-transfer"],
+  embryoProducts: ["sex-sorted", "conventional"],
+});
+const allServices: Service[] = [ivfYourDonors, buyEmbryos, sexSorted, conventional, embryoTransfer];
+const pickServices = (slugs: string[]) => slugs.map((s) => allServices.find((x) => x.slug === s)).filter((s): s is Service => !!s);
+
+export const services: Service[] = pickServices(serviceLists.services);
+export const embryoProducts: Service[] = pickServices(serviceLists.embryoProducts);
 
 /** "Important Information" (client doc). */
-export const serviceGuidelines: { label: string; value: string }[] = [
+export const serviceGuidelines: { label: string; value: string }[] = cms("serviceGuidelines", [
   { label: "Minimum order", value: "10 embryos" },
   { label: "Pricing", value: "Shared on request" },
   { label: "Travel & logistics", value: "Covered by the farmer" },
   { label: "Standards", value: "All procedures follow strict aseptic and ethical standards" },
-];
+]);
 
 /** "What Sets Our Services Apart" (client doc). */
-export const differentiators: Feature[] = [
+export const differentiators: Feature[] = cms("differentiators", [
   { title: "Cost-effective", body: "Cost-effective solutions without compromising quality.", icon: "scale" },
   { title: "An experienced team", body: "Delivered by an experienced and skilled IVF team.", icon: "users" },
   { title: "Strict hygiene", body: "Strict hygiene and safety protocols.", icon: "shield" },
   { title: "Precision", body: "Precision-driven processes for reliable outcomes.", icon: "target" },
   { title: "Organised operations", body: "Well-organized and efficient operations.", icon: "clipboard" },
   { title: "Long-term results", body: "Focus on consistent quality and long-term results.", icon: "trending" },
-];
+]);
 
 /** Closing CTA (client doc: "VERY IMPORTANT"). */
-export const servicesCta = {
+export const servicesCta = cms("servicesCta", {
   heading: "Start Improving Your Herd Today",
   body: "Whether you are looking to expand your herd or improve genetic quality, our team is here to guide you.",
-};
+});
 
 /**
  * How pricing works (brief §4). We publish the STRUCTURE, never rupee figures.
  */
-export const pricing = {
+export const pricing = cms("pricing", {
   heading: "How pricing works",
   lede: "Nobody in this category publishes how pricing works. We can’t publish rupee figures, because every herd is different, but we can tell you exactly what goes into the number.",
   factors: [
@@ -172,10 +183,10 @@ export const pricing = {
     { product: "Sex-sorted embryos", values: [true, true, true] },
     { product: "Normal embryos", values: [false, true, true] },
   ],
-};
+});
 
 /** "Is IVF right for you?" - drawn only from the client's own articles. */
-export const qualifier = {
+export const qualifier = cms("qualifier", {
   heading: "Is IVF right for you?",
   lede: "IVF improves probability, not certainty. It is worth it for some farms and not for others. Here is how to tell.",
   goodFit: {
@@ -214,10 +225,10 @@ export const qualifier = {
       body: "IVF costs more up front than natural breeding. The return comes through faster genetic improvement and higher lifetime productivity, over years rather than months.",
     },
   ],
-};
+});
 
 /** Two-path chooser (home + services): the farmer picks the sentence that is true for them. */
-export const pathOptions = [
+export const pathOptions = cms("pathOptions", [
   {
     id: "own-donors",
     prompt: "I already own cows",
@@ -246,4 +257,4 @@ export const pathOptions = [
     href: buyEmbryos.href,
     cta: "Compare the embryos",
   },
-];
+]);

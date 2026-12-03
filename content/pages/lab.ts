@@ -1,6 +1,11 @@
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__lab.json";
+
+const cms = cmsReader(cmsData, "pages/lab");
+
 /** Page copy for /the-lab/*. Data (cycle, areas, chain) lives in content/lab.ts. */
 
-export const labPages = {
+export const labPages = cms("labPages", {
   index: {
     meta: {
       title: "The Lab: South India’s First Private Cattle IVF Lab",
@@ -86,4 +91,4 @@ export const labPages = {
       body: "Our team will walk you through how a programme for your herd would be measured and reported.",
     },
   },
-} as const;
+} as const);

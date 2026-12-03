@@ -1,5 +1,10 @@
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__home.json";
+
+const cms = cmsReader(cmsData, "pages/home");
+
 /** Home page copy not covered by shared content files (client doc, Home). */
-export const homeCopy = {
+export const homeCopy = cms("homeCopy", {
   heroActions: {
     primary: { label: "Book Appointment", href: "/book" },
     secondary: { label: "Know More", href: "/about" },
@@ -43,4 +48,4 @@ export const homeCopy = {
     primary: { label: "Book a Consultation Today", href: "/book" },
     secondary: { label: "Speak with our Cattle Genetics Experts", href: "/contact" },
   },
-};
+});

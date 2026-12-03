@@ -15,6 +15,10 @@
 import type { IconName } from "./types";
 import { press } from "./press";
 import { contact } from "./site";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/links.json";
+
+const cms = cmsReader(cmsData, "links");
 
 export interface LinkEntry {
   /** Stable analytics id: lowercase-with-dashes, unique across the page. */
@@ -47,7 +51,7 @@ export interface LinksPage {
   sections: LinkSection[];
 }
 
-const linksPage: LinksPage = {
+const linksPage: LinksPage = cms("linksPage", {
   title: "Hebbevu Genetics",
   intro: "South India’s first private cattle IVF lab. Elite indigenous genetics for dairy farmers in India and worldwide.",
   sections: [
@@ -92,7 +96,7 @@ const linksPage: LinksPage = {
       ],
     },
   ],
-};
+});
 
 const YOUTUBE_ID = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([\w-]{11})/;
 

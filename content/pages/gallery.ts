@@ -1,7 +1,11 @@
 import type { PhotoKey } from "../media";
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__gallery.json";
+
+const cms = cmsReader(cmsData, "pages/gallery");
 
 /** Gallery page: every usable photograph, grouped by what it shows. */
-export const galleryPage = {
+export const galleryPage = cms("galleryPage", {
   meta: {
     title: "Gallery: Life at Reynadu Farm",
     description: "Photographs from Hebbevu Genetics: the indigenous herd, the breeds, the lab and the people who run it.",
@@ -62,4 +66,4 @@ export const galleryPage = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "About the farm", href: "/about/farm" },
   },
-};
+});

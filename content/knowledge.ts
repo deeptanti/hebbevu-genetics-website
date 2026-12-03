@@ -1,8 +1,12 @@
 import { articles } from "./articles";
 import type { Article, ArticleTopic, GlossaryTerm } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/knowledge.json";
+
+const cms = cmsReader(cmsData, "knowledge");
 
 /** Knowledge hub is organised by READER PROBLEM, not by date or content type (brief §12). */
-export const topics: { id: ArticleTopic; question: string; summary: string }[] = [
+export const topics: { id: ArticleTopic; question: string; summary: string }[] = cms("topics", [
   {
     id: "is-ivf-for-me",
     question: "Is IVF right for my farm?",
@@ -23,7 +27,7 @@ export const topics: { id: ArticleTopic; question: string; summary: string }[] =
     question: "Who is Hebbevu Genetics?",
     summary: "Where we came from and why we do this.",
   },
-];
+]);
 
 export const getArticle = (slug: string): Article | undefined => articles.find((a) => a.slug === slug);
 export const articlesByTopic = (topic: ArticleTopic) => articles.filter((a) => a.topic === topic);
@@ -41,7 +45,7 @@ export function readingMinutes(a: Article): number {
  * Plain-language glossary (brief §12). DRAFT definitions written for the build -
  * have the lab team review before launch.
  */
-export const glossary: GlossaryTerm[] = [
+export const glossary: GlossaryTerm[] = cms("glossary", [
   { term: "OPU", expansion: "Ovum pick-up", definition: "Collecting eggs (oocytes) from a live donor cow’s ovaries using an ultrasound-guided needle. The cow is not harmed and the session can be repeated." },
   { term: "Oocyte", definition: "An egg cell collected from the donor cow. Only good-quality eggs go on to be fertilised." },
   { term: "IVF", expansion: "In vitro fertilisation", definition: "Fertilising eggs with semen in the laboratory instead of inside the cow, then growing the embryos for seven days." },
@@ -55,4 +59,4 @@ export const glossary: GlossaryTerm[] = [
   { term: "Vitrification", definition: "Ultra-fast freezing of embryos so they can be stored in liquid nitrogen and transferred later." },
   { term: "Cleavage", definition: "The first divisions of a fertilised egg, checked on day 2 as an early sign that fertilisation worked." },
   { term: "A2 milk", definition: "Milk containing only the A2 type of beta-casein protein, characteristic of indigenous Indian breeds such as Gir and Sahiwal." },
-];
+]);

@@ -3,6 +3,10 @@ import { linkShortcuts } from "./content/links";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
+  images: {
+    // Photos and videos managed in the admin panel live in Supabase Storage (bucket genetics-website).
+    remotePatterns: [new URL("https://csyqdqanwzmswylxpkal.supabase.co/storage/v1/object/public/genetics-website/**")],
+  },
   async redirects() {
     return [
       // Link-in-bio short addresses (/ig, /yt, /fb, /in) -> /links, tagged with the source.

@@ -1,9 +1,13 @@
 import type { PhotoKey } from "../media";
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__services.json";
+
+const cms = cmsReader(cmsData, "pages/services");
 /**
  * Page-level copy for /services/*, /book and /contact.
  * Product facts live in content/services.ts - this file only holds framing copy.
  */
-export const servicesPage = {
+export const servicesPage = cms("servicesPage", {
   meta: {
     title: "Cattle IVF & Embryo Transfer Services in India | Hebbevu Genetics",
     description:
@@ -33,9 +37,9 @@ export const servicesPage = {
     { label: "Is IVF right for you?", href: "/services/is-ivf-right-for-you" },
     { label: "How pricing works", href: "/services/pricing" },
   ],
-};
+});
 
-export const ivfYourDonorsPage = {
+export const ivfYourDonorsPage = cms("ivfYourDonorsPage", {
   meta: {
     title: "IVF With Your Own Donor Cows",
     description:
@@ -61,9 +65,9 @@ export const ivfYourDonorsPage = {
   /** Body visual (not the hero). */
   photo: "lab/microscope" as PhotoKey,
   ctaPhoto: "people/handler-long-horns" as PhotoKey,
-};
+});
 
-export const buyEmbryosPage = {
+export const buyEmbryosPage = cms("buyEmbryosPage", {
   meta: {
     title: "Buy Elite Indigenous Cattle Embryos",
     description:
@@ -78,9 +82,9 @@ export const buyEmbryosPage = {
   heroPhoto: "farm/calves-at-barn" as PhotoKey,
   photo: "farm/herd-walking" as PhotoKey,
   ctaPhoto: "people/team-at-fence" as PhotoKey,
-};
+});
 
-export const sexSortedPage = {
+export const sexSortedPage = cms("sexSortedPage", {
   meta: {
     title: "Sex-Sorted Cattle Embryos",
     description:
@@ -95,9 +99,9 @@ export const sexSortedPage = {
   heroPhoto: "farm/young-calves" as PhotoKey,
   photo: "farm/calves-resting" as PhotoKey,
   ctaPhoto: "farm/cow-and-calf" as PhotoKey,
-};
+});
 
-export const conventionalPage = {
+export const conventionalPage = cms("conventionalPage", {
   meta: {
     title: "Normal (Conventional) Cattle Embryos",
     description:
@@ -112,9 +116,9 @@ export const conventionalPage = {
   heroPhoto: "farm/gir-bull" as PhotoKey,
   photo: "farm/gir-bull-fence" as PhotoKey,
   ctaPhoto: "farm/herd-walking" as PhotoKey,
-};
+});
 
-export const embryoTransferPage = {
+export const embryoTransferPage = cms("embryoTransferPage", {
   meta: {
     title: "Embryo Transfer & Surrogate Management",
     description:
@@ -150,9 +154,9 @@ export const embryoTransferPage = {
   heroPhoto: "farm/calves-resting" as PhotoKey,
   photo: "farm/cow-and-calf" as PhotoKey,
   ctaPhoto: "farm/calves-at-barn" as PhotoKey,
-};
+});
 
-export const qualifierPage = {
+export const qualifierPage = cms("qualifierPage", {
   meta: {
     title: "Is IVF Right for Your Farm?",
     description:
@@ -168,9 +172,9 @@ export const qualifierPage = {
     title: "Four questions about your land",
     intro: "The right breed matters as much as the right method.",
   },
-};
+});
 
-export const pricingPage = {
+export const pricingPage = cms("pricingPage", {
   meta: {
     title: "How Cattle IVF & Embryo Pricing Works",
     description:
@@ -194,9 +198,9 @@ export const pricingPage = {
     intro:
       "Pricing is shared on request. Tell us your city, how many embryos you want, which type, and whose recipient cows, and we’ll give you a figure.",
   },
-};
+});
 
-export const bookPage = {
+export const bookPage = cms("bookPage", {
   meta: {
     title: "Book a Consultation",
     description:
@@ -217,9 +221,9 @@ export const bookPage = {
     { step: 2, title: "We talk about your herd", body: "Your herd goals, your animals, and which path fits: your own donors or our embryos." },
     { step: 3, title: "You get a plan and a price", body: "Pricing is shared on request, once we know what your farm needs." },
   ],
-};
+});
 
-export const contactPage = {
+export const contactPage = cms("contactPage", {
   meta: {
     title: "Contact Hebbevu Genetics",
     description:
@@ -236,27 +240,27 @@ export const contactPage = {
   heroPhoto: "banners/calves-barn" as PhotoKey,
   /** Body visual: where we are. */
   photo: "farm/aerial" as PhotoKey,
-};
+});
 
 /** CTA bands for the conversion pages (one per page). */
-export const bookCta = {
+export const bookCta = cms("bookCta", {
   photo: "farm/gir-bull" as PhotoKey,
   heading: "Still weighing it up?",
   body: "Read the questions other farmers ask first, or check whether IVF fits your farm.",
   primary: { label: "Read the FAQs", href: "/knowledge/faqs" },
   secondary: { label: "Is IVF right for you?", href: "/services/is-ivf-right-for-you" },
-};
+});
 
-export const contactCta = {
+export const contactCta = cms("contactCta", {
   photo: "farm/barn-row" as PhotoKey,
   heading: "Ready to talk about your herd?",
   body: "Leave your name, number and city, and our team will call you back.",
   primary: { label: "Book a Consultation", href: "/book" },
   secondary: { label: "Explore our services", href: "/services" },
-};
+});
 
 /** 404 page. */
-export const notFoundPage = {
+export const notFoundPage = cms("notFoundPage", {
   heroPhoto: "farm/herd-walking" as PhotoKey,
   title: "We couldn’t find that page",
   lede: "It may have moved when we reorganised the site.",
@@ -264,4 +268,4 @@ export const notFoundPage = {
     { label: "Go to the home page", href: "/" },
     { label: "Contact us", href: "/contact" },
   ],
-};
+});

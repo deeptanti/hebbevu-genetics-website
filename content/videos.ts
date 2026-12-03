@@ -1,3 +1,8 @@
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/videos.json";
+
+const cms = cmsReader(cmsData, "videos");
+
 /**
  * Films from the Hebbevu Genetics YouTube channel (youtube.com/@hebbevugenetics).
  * `title` is our own short label (sentence case, no figures: the client hasn't confirmed the
@@ -15,12 +20,12 @@ export interface Video {
   note?: string;
 }
 
-export const youtubeChannel = "https://www.youtube.com/@hebbevugenetics";
+export const youtubeChannel = cms("youtubeChannel", "https://www.youtube.com/@hebbevugenetics");
 
 const film = (id: string, title: string, duration: string, note?: string): Video => ({ id, title, kind: "film", duration, note });
 const short = (id: string, title: string): Video => ({ id, title, kind: "short" });
 
-export const videos = {
+export const videos = cms("videos", {
   // Films
   improveGenetics: film("QLiPlO-Em6I", "Stop increasing cows. Start improving genetics.", "2:33", "Mr. Amith Kishan on why a few high-genetics cows beat a large average herd."),
   breedWithIntent: film("4fajEO0BDmQ", "The future of dairy belongs to those who breed with intent", "13:31", "What Brazil’s Gir programme teaches about focused, validated breeding."),
@@ -69,7 +74,7 @@ export const videos = {
   expoZebu: short("_RU5gHlAPfI", "Inside ExpoZebu 2026"),
   comcebu: short("sKsgUSF2L9A", "Representing South Indian Zebu at COMCEBU, Brazil"),
   zebu: short("9eUZorHKVEU", "Two nations, one breed: the Zebu"),
-} satisfies Record<string, Video>;
+} satisfies Record<string, Video>);
 
 export type VideoKey = keyof typeof videos;
 
@@ -77,7 +82,7 @@ export type VideoKey = keyof typeof videos;
  * Upload dates from YouTube (read from each public watch page, Nov 2026). Google needs
  * uploadDate for video rich results; see videoSchema in lib/schema.ts.
  */
-export const uploadDates: Record<string, string> = {
+export const uploadDates: Record<string, string> = cms("uploadDates", {
   "QLiPlO-Em6I": "2026-02-13T04:32:42-08:00",
   "4fajEO0BDmQ": "2026-01-28T04:26:12-08:00",
   "Vi3AhuL5ios": "2025-07-01T21:47:20-07:00",
@@ -123,7 +128,7 @@ export const uploadDates: Record<string, string> = {
   "_RU5gHlAPfI": "2026-04-30T05:09:58-07:00",
   "sKsgUSF2L9A": "2024-05-09T06:00:55-07:00",
   "9eUZorHKVEU": "2025-11-04T04:31:59-08:00",
-};
+});
 
 export const youtubeThumb = (v: Video) => `/video/yt/${v.id}.jpg`;
 export const youtubeWatchUrl = (v: Video) =>

@@ -1,3 +1,8 @@
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/breed-profiles.json";
+
+const cms = cmsReader(cmsData, "breed-profiles");
+
 /**
  * Researched breed profiles - the depth behind each breed page.
  *
@@ -54,7 +59,7 @@ const PAB: Source = {
   url: "https://www.scielo.br/j/pab/a/rQLytGyzBymxjH4n4z5KCpk/?lang=en",
 };
 
-export const breedProfiles: BreedProfile[] = [
+export const breedProfiles: BreedProfile[] = cms("breedProfiles", [
   {
     slug: "gir",
     species: "Cattle · Bos indicus (zebu)",
@@ -519,6 +524,6 @@ export const breedProfiles: BreedProfile[] = [
       { label: "Krishi Jagran: breed-wise report, 20th Livestock Census", url: "https://krishijagran.com/animal-husbandry/government-releases-breed-wise-report-of-livestock-poultry-based-on-20th-livestock-census/" },
     ],
   },
-];
+]);
 
 export const getBreedProfile = (slug: string) => breedProfiles.find((p) => p.slug === slug);

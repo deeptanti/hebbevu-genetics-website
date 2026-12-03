@@ -1,6 +1,10 @@
 import type { Feature, NavItem } from "./types";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/site.json";
 
-export const site = {
+const cms = cmsReader(cmsData, "site");
+
+export const site = cms("site", {
   name: "Hebbevu Genetics",
   url: "https://www.hebbevugenetics.com",
   tagline: "South India’s first private cattle IVF lab",
@@ -23,17 +27,17 @@ export const site = {
     "To preserve native breeds and deliver farmer-first reproductive services that improve income, resilience, and sustainability.",
   teamLine: "Driven by passion, powered by precision.",
   careersUrl: "https://careers.hebbevu.com",
-} as const;
+} as const);
 
 /** Official social profiles (supplied by the client, Nov 2026). */
-export const socials = [
+export const socials = cms("socials", [
   { name: "Instagram", href: "https://www.instagram.com/hebbevu_genetics" },
   { name: "Facebook", href: "https://www.facebook.com/HebbevuGenetics" },
   { name: "YouTube", href: "https://www.youtube.com/@hebbevugenetics" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/hebbevu-genetics/" },
-] as const;
+] as const);
 
-export const contact = {
+export const contact = cms("contact", {
   phoneDisplay: "+91 80505 39391",
   phoneHref: "tel:+918050539391",
   /** ASSUMPTION: same number is on WhatsApp - confirm with client. */
@@ -52,10 +56,10 @@ export const contact = {
   /** The Google Business Profile listing (place CID), so "Directions" opens the verified pin. */
   mapsHref: "https://www.google.com/maps?cid=1301139962017632836",
   geo: { latitude: 14.0253404, longitude: 77.4563698 },
-} as const;
+} as const);
 
 /** Primary nav: 5 + CTA (brief §5). */
-export const primaryNav: NavItem[] = [
+export const primaryNav: NavItem[] = cms("primaryNav", [
   {
     label: "Services",
     href: "/services",
@@ -106,11 +110,11 @@ export const primaryNav: NavItem[] = [
       { label: "Glossary", href: "/knowledge/glossary" },
     ],
   },
-];
+]);
 
-export const primaryCta = { label: "Book a Consultation", href: "/book" } as const;
+export const primaryCta = cms("primaryCta", { label: "Book a Consultation", href: "/book" } as const);
 
-export const footerNav: { heading: string; items: NavItem[] }[] = [
+export const footerNav: { heading: string; items: NavItem[] }[] = cms("footerNav", [
   { heading: "Services", items: primaryNav[0].children! },
   { heading: "The Lab", items: primaryNav[1].children! },
   { heading: "About", items: primaryNav[3].children! },
@@ -124,10 +128,10 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: "Terms", href: "/legal/terms" },
     ],
   },
-];
+]);
 
 /** "Why Hebbevu" - four claims, verbatim from the client doc (Home + About). */
-export const pillars: Feature[] = [
+export const pillars: Feature[] = cms("pillars", [
   {
     title: "South India’s First Private IVF Lab",
     brandIcon: "lab",
@@ -152,10 +156,10 @@ export const pillars: Feature[] = [
     body: "World-class infrastructure designed for optimal animal health and performance.",
     icon: "shield",
   },
-];
+]);
 
 /** Home: "Leading the IVF Revolution 2.0 in India" (client doc). */
-export const revolution = {
+export const revolution = cms("revolution", {
   kicker: "Hebbevu Genetics",
   heading: "Leading the IVF Revolution 2.0 in India",
   paragraphs: [
@@ -168,16 +172,16 @@ export const revolution = {
     "Strong focus on elite & native bloodlines",
     "Scalable, ethical breeding for the future",
   ],
-};
+});
 
 /** Home hero (client doc). See README note: "10x" is the client's claim, flagged. */
-export const homeHero = {
+export const homeHero = cms("homeHero", {
   heading: "Boost your herd’s quality by 10x",
   lede: "Accelerating herd improvement through proven IVF and embryo transfer services in India.",
-};
+});
 
 /** About page copy (client doc). */
-export const about = {
+export const about = cms("about", {
   heading: "Building the Future of Indian Dairy Through Genetics",
   overview: [
     "At Hebbevu Genetics, we are not just building herds. We are building a legacy.",
@@ -209,4 +213,4 @@ export const about = {
     pullQuote: "High-quality cattle should not be a privilege for a few, but a standard for every home.",
     closing: "This is not just a vision. It is the next revolution in Indian dairy farming.",
   },
-};
+});

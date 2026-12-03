@@ -1,6 +1,11 @@
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__about.json";
+
+const cms = cmsReader(cmsData, "pages/about");
+
 /** Page copy for /about/*. Core client copy lives in content/site.ts (about, vision, mission) and content/team.ts. */
 
-export const aboutPages = {
+export const aboutPages = cms("aboutPages", {
   index: {
     meta: {
       title: "About Hebbevu Genetics | Cattle IVF & Indigenous Genetics India",
@@ -115,4 +120,4 @@ export const aboutPages = {
       body: "Book a consultation to see the herd, the housing and the lab for yourself.",
     },
   },
-} as const;
+} as const);

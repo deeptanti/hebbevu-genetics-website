@@ -8,8 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "check:tokens": "node scripts/check-tokens.mjs",
-    "prebuild": "node scripts/check-tokens.mjs",
-    "typecheck": "tsc --noEmit"
+    "prebuild": "node scripts/cms/sync.mjs && node scripts/check-tokens.mjs",
+    "typecheck": "node scripts/cms/sync.mjs && tsc --noEmit",
+    "cms:sync": "node scripts/cms/sync.mjs",
+    "predev": "node scripts/cms/sync.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -17,6 +19,7 @@
     "lucide-react": "^1.79.0",
     "motion": "^12.43.0",
     "next": "^16.4.6",
+    "postgres": "^3.4.10",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },

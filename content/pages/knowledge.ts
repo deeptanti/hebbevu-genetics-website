@@ -1,4 +1,9 @@
-export const knowledgePage = {
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__knowledge.json";
+
+const cms = cmsReader(cmsData, "pages/knowledge");
+
+export const knowledgePage = cms("knowledgePage", {
   title: "Knowledge",
   metaDescription:
     "Plain-language answers about cattle IVF, embryo transfer and indigenous breeds, organised by the question you have.",
@@ -20,14 +25,14 @@ export const knowledgePage = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "Contact us", href: "/contact" },
   },
-};
+});
 
-export const articlePageCopy = {
+export const articlePageCopy = cms("articlePageCopy", {
   relatedHeading: "More on this question",
   backLabel: "All articles",
-};
+});
 
-export const faqPage = {
+export const faqPage = cms("faqPage", {
   title: "Frequently asked questions",
   metaDescription:
     "Cattle IVF and embryo transfer FAQs: how IVF works, safety, sex-sorted embryos, surrogate cows, cost, conception rates and how to get started with Hebbevu Genetics.",
@@ -42,9 +47,9 @@ export const faqPage = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "Contact us", href: "/contact" },
   },
-};
+});
 
-export const glossaryPage = {
+export const glossaryPage = cms("glossaryPage", {
   title: "Glossary",
   metaDescription: "Cattle IVF terms in plain language: OPU, IVF, ET, recipient, CL, vitrification and more.",
   lede: "Nobody should have to pretend they know what OPU means.",
@@ -56,4 +61,4 @@ export const glossaryPage = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "How IVF works", href: "/the-lab/how-ivf-works" },
   },
-};
+});

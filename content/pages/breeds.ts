@@ -1,5 +1,10 @@
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__breeds.json";
+
+const cms = cmsReader(cmsData, "pages/breeds");
+
 /** Page copy for /breeds/* that isn't breed data. */
-export const breedsPage = {
+export const breedsPage = cms("breedsPage", {
   metaTitle: "Indigenous Cattle Breeds in India | Hebbevu Genetics",
   metaDescription:
     "Explore indigenous cattle breeds like Ongole, Gir, Sahiwal, and more at Hebbevu Genetics, focused on improving dairy productivity through advanced genetics.",
@@ -27,9 +32,9 @@ export const breedsPage = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "Explore our services", href: "/services" },
   },
-};
+});
 
-export const comparePage = {
+export const comparePage = cms("comparePage", {
   title: "Compare the breeds",
   description: "Species, origin, daily and per-lactation milk yield, fat, milk type and body weight for every breed in one table.",
   lede: "Every breed side by side. Use it to narrow the field, then talk to us about your land, feed and market.",
@@ -42,9 +47,9 @@ export const comparePage = {
     { label: "Book a Consultation", href: "/book" },
     { label: "All breeds", href: "/breeds" },
   ],
-};
+});
 
-export const breedDetailCopy = {
+export const breedDetailCopy = cms("breedDetailCopy", {
   heroActions: [
     { label: "Book a Consultation", href: "/book" },
     { label: "Compare all breeds", href: "/breeds/compare" },
@@ -80,4 +85,4 @@ export const breedDetailCopy = {
     primary: { label: "Book a Consultation", href: "/book" },
     secondary: { label: "See embryo services", href: "/services/buy-embryos" },
   },
-};
+});

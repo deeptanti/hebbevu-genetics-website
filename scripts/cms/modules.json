@@ -1,0 +1,147 @@
+{
+  "articles": [
+    "articles"
+  ],
+  "breed-profiles": [
+    "breedProfiles"
+  ],
+  "breeds": [
+    "yieldDisclaimer",
+    "breeds",
+    "breedsIntro",
+    "breedSelection"
+  ],
+  "consent": [
+    "cookieConsentCopy"
+  ],
+  "enquiry": [
+    "serviceInterests",
+    "enquiryCopy"
+  ],
+  "faq": [
+    "faqGroups",
+    "homeFaqIds"
+  ],
+  "knowledge": [
+    "topics",
+    "glossary"
+  ],
+  "lab": [
+    "labIntro",
+    "ivfCycle",
+    "pregnancyChecks",
+    "pipeline",
+    "facilityAreas",
+    "traceChain",
+    "traceExplainer",
+    "conceptionMethod"
+  ],
+  "media": [
+    "photos"
+  ],
+  "press": [
+    "pressStories",
+    "press",
+    "featuredOutlets"
+  ],
+  "services": [
+    "servicesIntro",
+    "ivfYourDonors",
+    "sexSorted",
+    "conventional",
+    "buyEmbryos",
+    "embryoTransfer",
+    "serviceGuidelines",
+    "differentiators",
+    "servicesCta",
+    "pricing",
+    "qualifier",
+    "pathOptions",
+    "serviceLists"
+  ],
+  "site": [
+    "site",
+    "socials",
+    "contact",
+    "primaryNav",
+    "primaryCta",
+    "footerNav",
+    "pillars",
+    "revolution",
+    "homeHero",
+    "about"
+  ],
+  "stats": [
+    "stats",
+    "statLists"
+  ],
+  "team": [
+    "founders",
+    "team",
+    "teamIntro",
+    "teamCommitment"
+  ],
+  "videos": [
+    "youtubeChannel",
+    "videos",
+    "uploadDates"
+  ],
+  "pages/about": [
+    "aboutPages"
+  ],
+  "pages/breeds": [
+    "breedsPage",
+    "comparePage",
+    "breedDetailCopy"
+  ],
+  "pages/films": [
+    "films",
+    "watchOnYouTube"
+  ],
+  "pages/gallery": [
+    "galleryPage"
+  ],
+  "pages/home": [
+    "homeCopy"
+  ],
+  "pages/knowledge": [
+    "knowledgePage",
+    "articlePageCopy",
+    "faqPage",
+    "glossaryPage"
+  ],
+  "pages/lab": [
+    "labPages"
+  ],
+  "pages/legal": [
+    "legalCompany",
+    "legalTocHeading"
+  ],
+  "pages/news": [
+    "newsPage"
+  ],
+  "pages/privacy": [
+    "privacyPage"
+  ],
+  "pages/services": [
+    "servicesPage",
+    "ivfYourDonorsPage",
+    "buyEmbryosPage",
+    "sexSortedPage",
+    "conventionalPage",
+    "embryoTransferPage",
+    "qualifierPage",
+    "pricingPage",
+    "bookPage",
+    "contactPage",
+    "bookCta",
+    "contactCta",
+    "notFoundPage"
+  ],
+  "pages/terms": [
+    "termsPage"
+  ],
+  "links": [
+    "linksPage"
+  ]
+}

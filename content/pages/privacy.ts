@@ -5,8 +5,12 @@
  * made a real link that opens the cookie consent panel.
  */
 import type { LegalDoc } from "./legal";
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__privacy.json";
 
-export const privacyPage: LegalDoc = {
+const cms = cmsReader(cmsData, "pages/privacy");
+
+export const privacyPage: LegalDoc = cms("privacyPage", {
   title: "Privacy policy",
   metaDescription:
     "How Hebbevu Genetics collects, uses, shares and protects your personal data under the Digital Personal Data Protection Act, 2023, and the rights you have over it.",
@@ -274,4 +278,4 @@ export const privacyPage: LegalDoc = {
     heading: "Questions about how we use your data?",
     primary: { label: "Contact us", href: "/contact" },
   },
-};
+});

@@ -1,6 +1,10 @@
 import type { FaqItem } from "./types";
 import { contact } from "./site";
 import { stats } from "./stats";
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/faq.json";
+
+const cms = cmsReader(cmsData, "faq");
 
 /**
  * FAQs, grouped by the question a farmer is really asking.
@@ -16,7 +20,7 @@ export interface FaqGroup {
   items: FaqItem[];
 }
 
-export const faqGroups: FaqGroup[] = [
+export const faqGroups: FaqGroup[] = cms("faqGroups", [
   {
     id: "basics",
     heading: "Cattle IVF, explained",
@@ -210,11 +214,11 @@ export const faqGroups: FaqGroup[] = [
       },
     ],
   },
-];
+]);
 
 /** Every FAQ, in page order. */
 export const faqs: FaqItem[] = faqGroups.flatMap((g) => g.items);
 
 /** The short list on the home page: the client's six questions (brief §11). */
-const homeIds = ["safety", "services", "own-cows", "surrogates", "results", "get-started"];
-export const homeFaqs: FaqItem[] = homeIds.map((id) => faqs.find((f) => f.id === id)!);
+const homeIds = cms("homeFaqIds", { ids: ["safety", "services", "own-cows", "surrogates", "results", "get-started"] }).ids;
+export const homeFaqs: FaqItem[] = homeIds.map((id) => faqs.find((f) => f.id === id)).filter((f): f is FaqItem => !!f);

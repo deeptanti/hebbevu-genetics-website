@@ -1,3 +1,8 @@
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/media.json";
+
+const cms = cmsReader(cmsData, "media");
+
 /**
  * Photography - taken from the earlier site another developer built for Hebbevu Genetics
  * (psquaresolutions.in/genetics7), at the client's direction. Resized to ≤1600px, metadata stripped. Alt text describes only what is visible.
@@ -36,7 +41,7 @@ export function cropClass(photo: Photo): string {
   return photo.height >= photo.width * 0.9 ? cropClasses.upper : cropClasses.center;
 }
 
-export const photos = {
+export const photos = cms("photos", {
   "farm/aerial": {
     "src": "/photos/farm/aerial.jpg",
     "alt": "Aerial view of the farm, its sheds and surrounding fodder land",
@@ -381,7 +386,7 @@ export const photos = {
     "width": 800,
     "height": 800
   }
-} as const satisfies Record<string, Photo>;
+} as const satisfies Record<string, Photo>);
 
 export type PhotoKey = keyof typeof photos;
 

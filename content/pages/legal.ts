@@ -1,3 +1,8 @@
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__legal.json";
+
+const cms = cmsReader(cmsData, "pages/legal");
+
 /**
  * Shared shape for the legal pages (terms, privacy). Text in any block may carry inline
  * links written as [label](href): internal paths, #anchors, mailto: and tel: all work.
@@ -39,5 +44,5 @@ export interface LegalDoc {
   cta: { heading: string; primary: { label: string; href: string } };
 }
 
-export const legalCompany = "Hebbevu Genetics Farms Private Limited";
-export const legalTocHeading = "Contents";
+export const legalCompany = cms("legalCompany", "Hebbevu Genetics Farms Private Limited");
+export const legalTocHeading = cms("legalTocHeading", "Contents");

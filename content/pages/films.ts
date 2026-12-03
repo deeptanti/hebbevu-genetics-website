@@ -1,4 +1,8 @@
 import { videos, type Video } from "../videos";
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__films.json";
+
+const cms = cmsReader(cmsData, "pages/films");
 
 /** Where films from the YouTube channel appear, and the words around them. */
 interface FilmBlock {
@@ -10,7 +14,7 @@ interface FilmBlock {
 
 const v = videos;
 
-export const films = {
+export const films = cms("films", {
   home: {
     heading: "Better genetics, not more cows",
     intro: "Films from our YouTube channel: why we breed for quality over numbers, and the calves it is producing.",
@@ -57,6 +61,6 @@ export const films = {
     intro: "Short films from the farm and the show ring. Press play to watch here.",
     shorts: [v.deliberateGrowth, v.cattleShow, v.girBull, v.jaffarabadi],
   },
-} satisfies Record<string, FilmBlock>;
+} satisfies Record<string, FilmBlock>);
 
-export const watchOnYouTube = "More on YouTube";
+export const watchOnYouTube = cms("watchOnYouTube", "More on YouTube");

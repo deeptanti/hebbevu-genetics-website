@@ -6,8 +6,12 @@
  * names the Company rather than another firm left over from a template.
  */
 import type { LegalDoc, LegalSection } from "./legal";
+import { cmsReader } from "../cms";
+import cmsData from "../.cms/pages__terms.json";
 
-export const termsPage: LegalDoc = {
+const cms = cmsReader(cmsData, "pages/terms");
+
+export const termsPage: LegalDoc = cms("termsPage", {
   title: "Terms and conditions",
   metaDescription:
     "Terms and conditions for using the Hebbevu Genetics website and for our bovine IVF, embryo supply and related reproductive services.",
@@ -396,4 +400,4 @@ export const termsPage: LegalDoc = {
     heading: "Questions about these terms or a programme?",
     primary: { label: "Contact us", href: "/contact" },
   },
-};
+});

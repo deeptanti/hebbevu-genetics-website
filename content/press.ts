@@ -1,3 +1,8 @@
+import { cmsReader } from "./cms";
+import cmsData from "./.cms/press.json";
+
+const cms = cmsReader(cmsData, "press");
+
 /**
  * Press and media coverage of Hebbevu Genetics: the one source for /about/news, the
  * "In the news" links on /links, the homepage "As featured in" strip, the Organization
@@ -31,7 +36,7 @@ export interface PressStory {
   summary: string;
 }
 
-export const pressStories: PressStory[] = [
+export const pressStories: PressStory[] = cms("pressStories", [
   {
     id: "expozebu-2026",
     title: "ExpoZebu, Brazil, May 2026",
@@ -48,9 +53,9 @@ export const pressStories: PressStory[] = [
     title: "Launch, July 2024",
     summary: "Hebbevu Managed Farmland launched Hebbevu Genetics to bring cattle IVF to Indian dairy farming.",
   },
-];
+]);
 
-export const press: PressItem[] = [
+export const press: PressItem[] = cms("press", [
   {
     id: "news-tribune-expozebu",
     outlet: "The Tribune",
@@ -140,10 +145,10 @@ export const press: PressItem[] = [
     story: "launch-2024",
     image: "/press/news-ny-weekly.jpg",
   },
-];
+]);
 
 /** Outlets named in the homepage "As featured in" strip, in this order. */
-export const featuredOutlets = ["The Tribune", "Hindustan Times", "YourStory", "Deccan Herald", "Republic", "New York Weekly"];
+export const featuredOutlets = cms("featuredOutlets", ["The Tribune", "Hindustan Times", "YourStory", "Deccan Herald", "Republic", "New York Weekly"]);
 
 export const pressByStory = (id: PressStoryId) => press.filter((p) => p.story === id);
 
