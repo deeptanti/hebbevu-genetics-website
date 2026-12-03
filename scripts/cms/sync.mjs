@@ -24,6 +24,8 @@ function write(data) {
     for (const n of names) if (data && n in data) picked[n] = data[n];
     writeFileSync(path.join(out, `${mod.replace("/", "__")}.json`), JSON.stringify(picked));
   }
+  // When each page last changed (admin panel publishes), for sitemap.xml and article metadata.
+  writeFileSync(path.join(out, "lastmod.json"), JSON.stringify(data?.lastmod ?? {}));
   // Content that has no module of its own yet (landing pages).
   writeFileSync(path.join(out, "landing.json"), JSON.stringify(data ? { landingPages: data.landingPages } : {}));
 }
@@ -42,7 +44,9 @@ if (!url) {
     const rows = await sql`select type, key, sort_order, published from entries where archived_at is null and published is not null`;
     const media = await sql`select key, url, alt, width, height, crop, focus, kind from media`;
     if (rows.length < 50) throw new Error(`only ${rows.length} published entries; expected the full site`);
+    const changes = await sql`select path, changed_at from page_changes`;
     const data = reconstruct(rows, media);
+    data.lastmod = Object.fromEntries(changes.map((c) => [c.path, c.changed_at.toISOString()]));
     write(data);
     console.log(`cms: ${rows.length} published entries and ${media.length} media items from the admin panel.`);
   } finally {

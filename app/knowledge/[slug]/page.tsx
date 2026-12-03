@@ -11,6 +11,7 @@ import { ReadingHelix } from "@/components/visuals/ReadingHelix";
 import { getPhoto, photos } from "@/content/media";
 import { pageMeta } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
+import { lastModified } from "@/content/lastmod";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageSections } from "@/components/layout/PageSections";
 
@@ -49,6 +50,7 @@ export default async function ArticlePage({ params }: Props) {
           description: article.description,
           path: `/knowledge/${article.slug}`,
           image: heroPhoto.src,
+          modified: lastModified(`/knowledge/${article.slug}`),
         })}
       />
       <PageSections

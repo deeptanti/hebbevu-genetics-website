@@ -102,7 +102,7 @@ export function faqSchema(items: FaqItem[]) {
   };
 }
 
-export function articleSchema(a: { title: string; description: string; path: string; image?: string }) {
+export function articleSchema(a: { title: string; description: string; path: string; image?: string; modified?: Date }) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -111,6 +111,7 @@ export function articleSchema(a: { title: string; description: string; path: str
     url: abs(a.path),
     mainEntityOfPage: abs(a.path),
     ...(a.image ? { image: [abs(a.image)] } : {}),
+    ...(a.modified ? { dateModified: a.modified.toISOString() } : {}),
     inLanguage: "en-IN",
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@id": ORG_ID, "@type": "Organization", name: site.name, logo: abs("/brand/logo-stacked.png") },
