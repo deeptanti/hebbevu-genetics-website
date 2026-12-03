@@ -1,6 +1,8 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { useEffect, useSyncExternalStore } from "react";
 import { clearUnconsentedCookies, consentSnapshot, parseConsent, subscribeConsent } from "@/lib/consent";
 import { ClickTracker } from "./ClickTracker";
@@ -22,10 +24,14 @@ export function Analytics() {
   const raw = useSyncExternalStore(subscribeConsent, consentSnapshot, () => null);
   const consent = parseConsent(raw);
   useEffect(() => clearUnconsentedCookies(parseConsent(raw)), [raw]);
+  // The admin panel's layout viewer: no tracking, no cookie banner.
+  const preview = usePathname()?.startsWith("/cms-preview");
+  if (preview) return null;
 
   const ads = consent?.advertising ? "granted" : "denied";
   return (
     <>
+      <VercelAnalytics />
       <ClickTracker />
       <CookieConsent />
       {gtm && consent?.analytics && (

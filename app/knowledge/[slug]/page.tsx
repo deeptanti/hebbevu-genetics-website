@@ -12,6 +12,7 @@ import { getPhoto, photos } from "@/content/media";
 import { pageMeta } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageSections } from "@/components/layout/PageSections";
 
 export const dynamicParams = false;
 
@@ -50,39 +51,41 @@ export default async function ArticlePage({ params }: Props) {
           image: heroPhoto.src,
         })}
       />
-      <PageHero
-        photo={heroPhoto}
-        kicker={topic?.question}
-        title={article.title}
-        lede={article.description}
-        note={`${readingMinutes(article)} min read`}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Knowledge", href: "/knowledge" }, { label: article.title }]}
+      <PageSections
+        page="/knowledge/[slug]"
+        sections={{
+        "hero": <PageHero
+            photo={heroPhoto}
+            kicker={topic?.question}
+            title={article.title}
+            lede={article.description}
+            note={`${readingMinutes(article)} min read`}
+            breadcrumbs={[{ label: "Home", href: "/" }, { label: "Knowledge", href: "/knowledge" }, { label: article.title }]}
+          />,
+        "article": <Section tone="white">
+            <ArticleBody blocks={article.body} />
+          </Section>,
+        "related": related.length > 0 && (
+            <Section tone="mist" labelledBy="related">
+              <SectionHeader id="related" title={articlePageCopy.relatedHeading} />
+              <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {related.map((a) => (
+                  <li key={a.slug}>
+                    <ArticleCard
+                      image={getPhoto(`articles/${a.slug}`)}
+                      href={`/knowledge/${a.slug}`} title={a.title} description={a.description} minutes={readingMinutes(a)} />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ),
+        "cta": article.cta && primary ? (
+            <CTABand heading={article.cta.prompt} primary={primary} secondary={secondary} photo={photos["farm/herd-walking"]} />
+          ) : (
+            <CTABand {...knowledgePage.cta} photo={photos["farm/herd-walking"]} />
+          ),
+        }}
       />
-
-      <Section tone="white">
-        <ArticleBody blocks={article.body} />
-      </Section>
-
-      {related.length > 0 && (
-        <Section tone="mist" labelledBy="related">
-          <SectionHeader id="related" title={articlePageCopy.relatedHeading} />
-          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((a) => (
-              <li key={a.slug}>
-                <ArticleCard
-                  image={getPhoto(`articles/${a.slug}`)}
-                  href={`/knowledge/${a.slug}`} title={a.title} description={a.description} minutes={readingMinutes(a)} />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {article.cta && primary ? (
-        <CTABand heading={article.cta.prompt} primary={primary} secondary={secondary} photo={photos["farm/herd-walking"]} />
-      ) : (
-        <CTABand {...knowledgePage.cta} photo={photos["farm/herd-walking"]} />
-      )}
     </>
   );
 }

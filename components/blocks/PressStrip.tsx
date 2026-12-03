@@ -21,10 +21,13 @@ function heightClass(width: number, height: number): string {
   return HEIGHTS.reduce((best, h) => (Math.abs(h[0] - target) < Math.abs(best[0] - target) ? h : best))[1];
 }
 
-export function PressStrip() {
+/** `standalone`: its own page section (no rule below); `id` labels the section for screen readers. */
+export function PressStrip({ id, standalone }: { id?: string; standalone?: boolean } = {}) {
   return (
-    <div className="mb-8 flex flex-col items-center gap-5 border-b border-stone pb-7 text-center">
-      <p className="type-label text-graphite">As featured in</p>
+    <div className={standalone ? "flex flex-col items-center gap-5 text-center" : "mb-8 flex flex-col items-center gap-5 border-b border-stone pb-7 text-center"}>
+      <p id={id} className="type-label text-graphite">
+        As featured in
+      </p>
       <ul aria-label="Publications that have covered Hebbevu Genetics" className="grid w-full max-w-prose grid-cols-2 items-center justify-items-center gap-x-7 gap-y-6 md:grid-cols-3">
         {featuredOutlets.map((o) => {
           const logo = getPhoto(o.logo);

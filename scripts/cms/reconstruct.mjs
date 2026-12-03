@@ -63,6 +63,9 @@ export function reconstruct(rows, media) {
   }
   for (const r of rows.filter((r) => r.type === "section")) out[r.key] = fill(r.published, ctx);
 
+  // Page layouts (section order and visibility), by page.
+  out.pageLayouts = Object.fromEntries(rows.filter((r) => r.type === "layout").map((r) => [r.key, r.published]));
+
   out.landingPages = rows.filter((r) => r.type === "landing_page").map((r) => ({ slug: r.key, ...fill(r.published, ctx) }));
 
   out.photos = Object.fromEntries(

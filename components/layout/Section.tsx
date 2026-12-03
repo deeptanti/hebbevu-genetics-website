@@ -20,7 +20,8 @@ export const isDarkTone = (t: SectionTone) => t === "bark" || t === "deep";
  */
 export interface SectionProps {
   tone?: SectionTone;
-  size?: "default" | "hero";
+  /** compact: a slim band (the press ribbon). */
+  size?: "default" | "hero" | "compact";
   id?: string;
   labelledBy?: string;
   /** Skip the inner Container (for full-bleed children). */
@@ -35,7 +36,7 @@ export function Section({ tone = "white", size = "default", id, labelledBy, blee
       id={id}
       aria-labelledby={labelledBy}
       data-ground={isDarkTone(tone) ? "dark" : "light"}
-      className={cn(toneClass[tone], size === "hero" ? "py-9 md:py-10" : "py-8 md:py-9", className)}
+      className={cn(toneClass[tone], size === "hero" ? "py-9 md:py-10" : size === "compact" ? "py-7 md:py-8" : "py-8 md:py-9", className)}
     >
       {bleed ? children : <Container>{children}</Container>}
     </section>

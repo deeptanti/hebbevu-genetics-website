@@ -353,3 +353,15 @@
 @utility paused {
   animation-play-state: paused;
 }
+
+/* Page layouts (admin panel): once a page is reordered, PageSections wraps each light section in a
+   slot so backgrounds keep alternating white / mist. Unlayered, so it wins over the tone utility. */
+.tone-slot {
+  display: contents;
+}
+.tone-slot-white > section {
+  background-color: var(--color-white);
+}
+.tone-slot-mist > section {
+  background-color: var(--color-mist);
+}

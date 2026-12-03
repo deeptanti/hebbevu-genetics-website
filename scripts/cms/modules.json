@@ -102,8 +102,7 @@
     "galleryPage"
   ],
   "pages/home": [
-    "homeCopy",
-    "homeLayout"
+    "homeCopy"
   ],
   "pages/knowledge": [
     "knowledgePage",
@@ -144,5 +143,8 @@
   ],
   "links": [
     "linksPage"
+  ],
+  "page-layouts": [
+    "pageLayouts"
   ]
 }
