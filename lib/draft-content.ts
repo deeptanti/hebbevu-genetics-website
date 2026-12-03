@@ -15,7 +15,9 @@ function sql() {
   const url = process.env.WEBSITE_DATABASE_URL;
   if (!url) throw new Error("WEBSITE_DATABASE_URL is not set");
   // max_pipeline 1: the Supabase transaction pooler never answers pipelined queries.
-  client ??= postgres(url, { max: 3, max_pipeline: 1, prepare: false, idle_timeout: 20, connect_timeout: 10, connection: { search_path: "genetics_website" } });
+  // (postgres 3.4 supports it but its types don't list it.)
+  const options = { max: 3, max_pipeline: 1, prepare: false, idle_timeout: 20, connect_timeout: 10, connection: { search_path: "genetics_website" } };
+  client ??= postgres(url, options as postgres.Options<Record<string, postgres.PostgresType>>);
   return client;
 }
 
