@@ -95,6 +95,7 @@ export default function HomePage() {
 
 
       <Section labelledBy="services">
+        {homeLayout.pressStrip === "above-services" && <PressStrip />}
         <SectionHeader
           id="services"
           kicker={homeCopy.services.kicker}

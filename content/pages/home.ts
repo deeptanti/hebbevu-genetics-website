@@ -5,8 +5,8 @@ const cms = cmsReader(cmsData, "pages/home");
 
 /** Home page layout choices made in the admin panel. */
 export const homeLayout = cms("homeLayout", {
-  /** The "As featured in" ribbon: under the hero, above the FAQs, or not shown. */
-  pressStrip: "above-faq" as "below-hero" | "above-faq" | "hidden",
+  /** The "As featured in" ribbon: under the hero, between the videos and services, above the FAQs, or not shown. */
+  pressStrip: "above-services" as "below-hero" | "above-services" | "above-faq" | "hidden",
 });
 
 /** Home page copy not covered by shared content files (client doc, Home). */
