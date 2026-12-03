@@ -148,7 +148,15 @@ export const press: PressItem[] = cms("press", [
 ]);
 
 /** Outlets named in the homepage "As featured in" strip, in this order. */
-export const featuredOutlets = cms("featuredOutlets", ["The Tribune", "Hindustan Times", "YourStory", "Deccan Herald", "Republic", "New York Weekly"]);
+/** "As featured in" row: outlet name (alt text, and shown as text if the logo is missing) and logo (a media key). */
+export const featuredOutlets: { name: string; logo: string }[] = cms("featuredOutlets", [
+  { name: "The Tribune", logo: "logos/the-tribune" },
+  { name: "Hindustan Times", logo: "logos/hindustan-times" },
+  { name: "YourStory", logo: "logos/yourstory" },
+  { name: "Deccan Herald", logo: "logos/deccan-herald" },
+  { name: "Republic", logo: "logos/republic" },
+  { name: "New York Weekly", logo: "logos/new-york-weekly" },
+]);
 
 export const pressByStory = (id: PressStoryId) => press.filter((p) => p.story === id);
 

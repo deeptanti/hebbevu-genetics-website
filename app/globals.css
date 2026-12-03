@@ -48,6 +48,11 @@
   --spacing-8: 64px;
   --spacing-9: 96px;
   --spacing-10: 128px;
+  /* Press logos ("As featured in"): heights that balance wide wordmarks against boxy marks. */
+  --spacing-logo-s: 20px;
+  --spacing-logo-m: 26px;
+  --spacing-logo-l: 32px;
+  --spacing-logo-xl: 42px;
 
   /* ---- Layout widths -------------------------------------------------- */
   --container-content: 1200px; /* content column cap */
