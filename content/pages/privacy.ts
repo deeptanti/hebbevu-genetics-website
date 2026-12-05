@@ -88,7 +88,7 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
         {
           n: "3.4",
           lead: "WhatsApp.",
-          text: "If you contact us via the WhatsApp link on this site, your message and mobile number are processed by WhatsApp (Meta Platforms, Inc.) under its own terms and privacy policy, in addition to being received by us. We keep a record of the conversation as described in [section 7](#retention). Please do not send sensitive personal or financial information over WhatsApp.",
+          text: "If you contact us via the WhatsApp link on this site, your message and mobile number are processed by WhatsApp under its own terms and privacy policy, in addition to being received by us. We keep a record of the conversation as described in [section 7](#retention). Please do not send sensitive personal or financial information over WhatsApp.",
         },
       ],
     },
@@ -104,13 +104,13 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
             head: ["Type", "Purpose"],
             rows: [
               ["Strictly necessary", "Making the site work: page delivery, security, form submission"],
-              ["Analytics", "Understanding how the site is used, via Google Analytics through Google Tag Manager"],
-              ["Advertising", "Measuring and targeting campaigns, via the Meta Pixel"],
+              ["Analytics", "Understanding how the site is used"],
+              ["Advertising", "Measuring and targeting our campaigns"],
             ],
           },
         },
         {
-          text: "By using this website, you agree to our use of these cookies. Most browsers accept cookies by default. You can set yours to refuse cookies or to alert you when they are sent, or clear them at any time, though some parts of the site may then not work as intended. You can also opt out of Google Analytics with Google's [opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).",
+          text: "By using this website, you agree to our use of these cookies. Most browsers accept cookies by default. You can set yours to refuse cookies or to alert you when they are sent, or clear them at any time, though some parts of the site may then not work as intended.",
         },
       ],
     },
@@ -145,8 +145,8 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
         {
           list: [
             { lead: "Our own staff:", text: "the veterinary, embryology and operations team, to the extent needed to respond to you or deliver a programme" },
-            { lead: "Service providers:", text: "website hosting, email, analytics, and communications platforms, acting on our instructions" },
-            { lead: "Meta Platforms, Inc.:", text: "where you contact us on WhatsApp, and through the Meta Pixel on this website (see [section 4](#cookies))" },
+            { lead: "Service providers:", text: "website hosting, email, analytics, advertising and communications platforms, acting on our instructions" },
+            { lead: "WhatsApp:", text: "where you contact us on WhatsApp" },
             {
               lead: "Government authorities:",
               text: "where records of embryo production, transfer, or germplasm movement must be reported under applicable law, including to the Department of Animal Husbandry and Dairying and on the Bharat Pashudhan platform",
