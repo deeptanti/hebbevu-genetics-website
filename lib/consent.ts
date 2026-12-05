@@ -9,6 +9,14 @@ export interface Consent {
   advertising: boolean;
 }
 
+/**
+ * Off: no cookie banner and no Cookie settings link; GTM (GA4) and the Meta Pixel load on every
+ * visit, and the privacy policy §4 says so. On: the opt-in banner below gates them again.
+ * Turning it back on also needs §4, §5 and §6 of the privacy policy reworded to require consent
+ * (the consent wording is in git history: content/pages/privacy.ts before this flag existed).
+ */
+export const CONSENT_BANNER = false;
+
 const KEY = "hg-consent-v1";
 /** Fired on window when the choice changes. */
 export const CONSENT_CHANGE = "hg:consent-change";

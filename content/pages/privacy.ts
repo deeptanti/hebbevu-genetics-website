@@ -1,8 +1,8 @@
 /**
  * Privacy Policy, as approved by the client (src-docs/privacy Policy (1).pdf, received 2026-11-26).
  * Wording is the approved text. Only house-style fixes were applied: em dashes rewritten,
- * the bracketed retention periods shown as plain figures, and "Cookie Settings Link"
- * made a real link that opens the cookie consent panel.
+ * the bracketed retention periods shown as plain figures. §4, §5 and §6 describe analytics and
+ * advertising cookies running for every visitor (no cookie banner, see CONSENT_BANNER in lib/consent.ts).
  */
 import type { LegalDoc } from "./legal";
 import { cmsReader } from "../cms";
@@ -101,16 +101,16 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
         {
           table: {
             caption: "Cookies we use",
-            head: ["Type", "Purpose", "Consent"],
+            head: ["Type", "Purpose"],
             rows: [
-              ["Strictly necessary", "Making the site work: page delivery, security, form submission", "Not required"],
-              ["Analytics", "Understanding how the site is used, via Google Analytics through Google Tag Manager", "Required"],
-              ["Advertising", "Measuring and targeting campaigns, via the Meta Pixel", "Required"],
+              ["Strictly necessary", "Making the site work: page delivery, security, form submission"],
+              ["Analytics", "Understanding how the site is used, via Google Analytics through Google Tag Manager"],
+              ["Advertising", "Measuring and targeting campaigns, via the Meta Pixel"],
             ],
           },
         },
         {
-          text: "Analytics and advertising cookies are set only after you consent through the cookie banner. You can withdraw consent at any time via [Cookie settings](#cookie-settings), or by clearing cookies in your browser.",
+          text: "By using this website, you agree to our use of these cookies. Most browsers accept cookies by default. You can set yours to refuse cookies or to alert you when they are sent, or clear them at any time, though some parts of the site may then not work as intended. You can also opt out of Google Analytics with Google's [opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).",
         },
       ],
     },
@@ -129,7 +129,7 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
               ["Schedule and conduct a consultation or farm visit", "To deliver the service", "Consent / performance"],
               ["Deliver a breeding programme and report its outcome", "To perform our contract with you", "Performance of engagement"],
               ["Maintain statutory records of embryo production and transfer", "Required by the Department of Animal Husbandry and Dairying", "Compliance with law"],
-              ["Improve the website", "To make it more useful", "Your consent (analytics cookies)"],
+              ["Improve the website", "To make it more useful", "Your use of this website (see [section 4](#cookies))"],
               ["Send you information about our services", "Only where you have asked for it", "Your consent"],
             ],
           },
@@ -146,7 +146,7 @@ export const privacyPage: LegalDoc = cms("privacyPage", {
           list: [
             { lead: "Our own staff:", text: "the veterinary, embryology and operations team, to the extent needed to respond to you or deliver a programme" },
             { lead: "Service providers:", text: "website hosting, email, analytics, and communications platforms, acting on our instructions" },
-            { lead: "Meta Platforms, Inc.:", text: "where you contact us on WhatsApp, or where advertising cookies are enabled with your consent" },
+            { lead: "Meta Platforms, Inc.:", text: "where you contact us on WhatsApp, and through the Meta Pixel on this website (see [section 4](#cookies))" },
             {
               lead: "Government authorities:",
               text: "where records of embryo production, transfer, or germplasm movement must be reported under applicable law, including to the Department of Animal Husbandry and Dairying and on the Bharat Pashudhan platform",
